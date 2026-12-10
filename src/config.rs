@@ -13,7 +13,7 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            wpm: 200,
+            wpm: 265,
             extensions: vec!["md".to_string(), "txt".to_string()],
         }
     }

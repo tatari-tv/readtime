@@ -16,7 +16,7 @@ Or grab a prebuilt binary (macOS arm64/x86_64, Linux amd64/arm64) from the [GitH
 readtime docs/design/my-doc.md          # one file
 readtime README.md docs/                # several paths
 readtime                                # current directory, recursively
-readtime -w 250 docs/                   # words per minute (default 200)
+readtime -w 250 docs/                   # words per minute (default 265)
 readtime -e rst,adoc docs/              # only these extensions (replaces md,txt)
 readtime --add-extensions rst docs/     # md,txt plus these
 readtime -v docs/                       # print the paths, extensions and wpm used

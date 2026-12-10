@@ -30,7 +30,7 @@ Based on research, the average adult reading speed is approximately **200-250 wo
 ### 3. Reading Time Calculation
 - Formula: `ceiling(word_count / words_per_minute)`
 - Always round up to nearest minute
-- Default wpm: 200
+- Default wpm: 265
 - Allow override via command-line option
 
 ### 4. Output Format
@@ -104,7 +104,7 @@ readtime [OPTIONS] <PATH>
 - `<PATH>` - File or directory path (required)
 
 ### Options
-- `-w, --wpm <wpm>` - Words per minute (default: 200)
+- `-w, --wpm <wpm>` - Words per minute (default: 265)
 - `-e, --extensions <ext>...` - File extensions to include (default: md,txt)
 - `--add-extensions <ext>...` - Add extensions to default list
 - `-c, --config <path>` - Path to config file
@@ -230,7 +230,7 @@ pulldown-cmark = "0.9"  # Markdown parsing
 The existing `readtime.yml` can be extended:
 ```yaml
 # Default words per minute
-wpm: 200
+wpm: 265
 
 # Default file extensions
 extensions:

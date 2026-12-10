@@ -16,7 +16,7 @@ strips markdown formatting and code first, so its count is what a reader reads.
 readtime docs/design/my-doc.md          # one file
 readtime README.md docs/                # several paths, one block per path
 readtime                                # current directory, recursively
-readtime -w 250 docs/                   # reading speed in words per minute (default 200)
+readtime -w 250 docs/                   # reading speed in words per minute (default 265)
 readtime -e rst,adoc docs/              # only these extensions (replaces md,txt)
 readtime --add-extensions rst docs/     # md,txt plus these
 readtime -v docs/                       # also print the paths, extensions and wpm used

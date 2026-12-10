@@ -17,7 +17,7 @@ pub struct Cli {
     #[arg(
         short,
         long,
-        default_value = "200",
+        default_value = "265",
         help = "Words per minute reading speed"
     )]
     pub wpm: usize,

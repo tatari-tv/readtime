@@ -43,9 +43,13 @@ fn setup_logging() -> Result<()> {
     Ok(())
 }
 
-/// The flag wins over the config file; the config default is 265.
-fn resolve_wpm(flag: Option<usize>, configured: usize) -> usize {
-    flag.unwrap_or(configured)
+/// The flag wins over the config file; the config default is 265. Zero would divide by zero.
+fn resolve_wpm(flag: Option<usize>, configured: usize) -> Result<usize> {
+    let wpm = flag.unwrap_or(configured);
+    if wpm == 0 {
+        eyre::bail!("words per minute must be greater than zero");
+    }
+    Ok(wpm)
 }
 
 fn run_application(cli: &Cli, config: &Config) -> Result<()> {
@@ -72,7 +76,7 @@ fn run_application(cli: &Cli, config: &Config) -> Result<()> {
         cli.paths.clone()
     };
 
-    let wpm = resolve_wpm(cli.wpm, config.wpm);
+    let wpm = resolve_wpm(cli.wpm, config.wpm)?;
 
     if cli.verbose {
         println!("{} Processing: {:?}", "→".cyan(), paths);
@@ -151,11 +155,17 @@ mod tests {
 
     #[test]
     fn flag_overrides_config() {
-        assert_eq!(resolve_wpm(Some(300), 265), 300);
+        assert_eq!(resolve_wpm(Some(300), 265).unwrap(), 300);
     }
 
     #[test]
     fn config_applies_without_flag() {
-        assert_eq!(resolve_wpm(None, 180), 180);
+        assert_eq!(resolve_wpm(None, 180).unwrap(), 180);
+    }
+
+    #[test]
+    fn zero_is_rejected_from_flag_and_config() {
+        assert!(resolve_wpm(Some(0), 265).is_err());
+        assert!(resolve_wpm(None, 0).is_err());
     }
 }

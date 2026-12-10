@@ -43,6 +43,11 @@ fn setup_logging() -> Result<()> {
     Ok(())
 }
 
+/// The flag wins over the config file; the config default is 265.
+fn resolve_wpm(flag: Option<usize>, configured: usize) -> usize {
+    flag.unwrap_or(configured)
+}
+
 fn run_application(cli: &Cli, config: &Config) -> Result<()> {
     info!("Starting readtime analysis");
 
@@ -67,16 +72,18 @@ fn run_application(cli: &Cli, config: &Config) -> Result<()> {
         cli.paths.clone()
     };
 
+    let wpm = resolve_wpm(cli.wpm, config.wpm);
+
     if cli.verbose {
         println!("{} Processing: {:?}", "→".cyan(), paths);
         println!("{} Extensions: {:?}", "→".cyan(), extensions);
-        println!("{} WPM: {}", "→".cyan(), cli.wpm);
+        println!("{} WPM: {}", "→".cyan(), wpm);
     }
 
     // Process all paths
     let mut all_files = Vec::new();
     for path in &paths {
-        match walker::process_path(path, &extensions, cli.wpm) {
+        match walker::process_path(path, &extensions, wpm) {
             Ok(files) => all_files.extend(files),
             Err(e) => {
                 if cli.verbose {
@@ -136,4 +143,19 @@ fn main() -> Result<()> {
     run_application(&cli, &config).context("Application failed")?;
 
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::resolve_wpm;
+
+    #[test]
+    fn flag_overrides_config() {
+        assert_eq!(resolve_wpm(Some(300), 265), 300);
+    }
+
+    #[test]
+    fn config_applies_without_flag() {
+        assert_eq!(resolve_wpm(None, 180), 180);
+    }
 }

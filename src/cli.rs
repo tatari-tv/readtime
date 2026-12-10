@@ -17,10 +17,9 @@ pub struct Cli {
     #[arg(
         short,
         long,
-        default_value = "265",
-        help = "Words per minute reading speed"
+        help = "Words per minute reading speed (default: 265, or the config value)"
     )]
-    pub wpm: usize,
+    pub wpm: Option<usize>,
 
     /// File extensions to include (replaces defaults)
     #[arg(
